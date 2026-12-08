@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invisible Borders Atlas</title>
+<meta name="claude:search" content="A political-journal style essay introducing an interactive world map of a design-school compendium about culture, power and digital product design. Each reading excerpt and classmate response is a dot clustered by region, with cross-border ideas floating in open water, and dashed thread lines connect related ideas across borders. A week slider replays the semester, entries can be sorted by region or by thread, and an edit mode lets the owner rewrite card previews, region subtitles and thread descriptions. Looks like a deep-blue atlas plate with faint dashed borders.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap">
+<style>
+/* VOICE everyday-academic: a seminar compendium, calm and exact
+   IDEA an atlas plate where national borders are drawn as faint dashes, the "invisible borders"
+   PICTURE world map, pins sized by entries per region; cross-border ideas float in the open ocean
+   COLOUR deep sea ground, sky-blue land tint for regions in the collection, signal pink pins
+   TYPE Hanken Grotesk 300 display + Hanken Grotesk text; Newsreader italic for quoted excerpts
+   LAYOUT laptop: map left two-thirds, entries panel right; phone: title, map, region chips, entries */
+:root{color-scheme:dark;--bg:#0a2540;--sea:#0d2c4b;--land:#16395d;--hi:#2c6e9e;--sky:#8fd3ff;--ink:#f4f8fc;--mute:#a9c2da;--pink:#ff5c8a;--card:#0f3054;--line:rgba(143,211,255,.22)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{padding:clamp(20px,3vw,36px) max(4vw,16px) 12px;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between}
+h1{font-weight:300;font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.sub{margin:8px 0 0;color:var(--mute);max-width:60ch}
+.tally{display:flex;gap:24px;color:var(--mute);font-size:14px}
+.tally b{display:block;color:var(--ink);font-weight:300;font-size:32px;line-height:1}
+</style>
+<style>
+.jr{padding:clamp(24px,4vw,56px) max(5vw,16px) clamp(24px,3vw,40px);max-width:1240px;margin:0 auto}
+.mast{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px;font-size:14px;color:var(--mute)}
+.mast b{font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:400;font-size:18px;color:var(--ink)}
+.jr h1{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:clamp(40px,6vw,72px);line-height:1.02;letter-spacing:-.02em;margin:28px 0 12px;max-width:16ch;text-wrap:balance}
+.dek{font-size:clamp(18px,2vw,21px);line-height:1.4;color:var(--mute);max-width:52ch;margin:0}
+.byl{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:end;justify-content:space-between;margin:20px 0 28px;padding-top:14px;border-top:1px solid var(--line)}
+.byl p{margin:0;font-size:15px}.byl p span{color:var(--mute)}
+.cols{font-family:Newsreader,Georgia,serif;font-size:18px;line-height:1.6;color:#e6eef6}
+@media(min-width:880px){.cols{columns:2;column-gap:48px;column-rule:1px solid var(--line)}}
+.cols p{margin:0 0 1em;text-wrap:pretty;max-width:68ch}
+.cols p:first-child::first-letter{float:left;font-size:4.2em;line-height:.85;padding:6px 10px 0 0;color:var(--pink)}
+.cols h3{font:600 15px/1.3 "Hanken Grotesk",sans-serif;color:var(--sky);margin:1.4em 0 .5em;break-after:avoid}
+.cols .ref{font:inherit;color:var(--sky);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.cols .ref:focus-visible{outline:2px solid var(--sky)}
+.pull{break-inside:avoid;margin:.4em 0 1.2em;padding:14px 0;border-top:2px solid var(--pink);border-bottom:1px solid var(--line);font-size:24px;line-height:1.3;font-style:italic;color:var(--ink)}
+.go{display:inline-block;margin-top:8px;color:var(--sky);font-size:15px}
+</style>
+<article class="jr" aria-labelledby="ttl">
+  <div class="mast"><b>Visual Culture Seminar</b><span>Parsons School of Design, Fall 2026 · Project 3: Compendium</span></div>
+  <h1 id="ttl">Invisible Borders</h1>
+  <p class="dek">A compendium on culture, power and digital design: how globalization and localization pull at the products we use, and why design is never neutral.</p>
+  <div class="byl"></div>
+  <div class="cols">
+<p>We, the web users reading this right now, don’t live in a singularity nor a vacuum. The world we live in is shaped fundamentally by socioeconomical and political events. For one, the capitalistic pursuit we are so used to/fond of now is a result of the industrial revolution and subsequent globalization. Design as we know it was born in this era (with history that preceded it, of course). That shift in global hegemonic power that United States owned and lost grip of in the following decades also gave way to other nations such as China and Japan to rise to a global arena. Globalization meant that our lives with our neighbors grew closer, and we got more opportunities to learn more about each other. Of course, localization is the opposing force that keeps each of us unique still. When these two forces pull at each other, it creates a strange phenomenon where we can agree on most things, but we stand at opposite crossroads when it comes to other decisions. In graphic design, color theory comes to mind. <button class="ref" type="button" data-t="Why bank apps are blue and green">Jiho</button> brings up green and blue as reliable bank colors in South Korea, <button class="ref" type="button" data-t="Red is lucky, white is for weddings (and funerals)">Gia</button> points out the juxtaposition between wedding and funeral both preferring white in different places, and in China, there is just simply no avoiding red as a lucky color.</p>
+<p>With 363 million citizens growing up as digital natives, it can be easy to think we just live in one conglomerate society now. But in fact, even in digital spaces, we draw invisible borders. <button class="ref" type="button" data-t="KakaoTalk vs. Line">Jiho</button> brings up the South Korean Kakao versus Japanese Line in the fight for messaging app dominance, and <button class="ref" type="button" data-t="Everyone went back to WhatsApp">Felix</button> chimes in with Europe’s influence with WhatsApp. From app behaviors, we can also deduce the type of users and designers were behind each side of the screen. <button class="ref" type="button" data-t="Taobao: intentionally complicated">Crystal</button> and <button class="ref" type="button" data-t="Temu, Shein, and Korean impatience">Claire</button> bring up the eternal debate of “complicated” versus “sleek” web design debate, where Chinese websites like Taobao, Temu, Shein can be seen as good or bad depending on the cultural lens applied.</p>
+<blockquote class="pull">A world that designs for all is a world we should all be striving for.</blockquote>
+<p>But design as soft power isn’t always used for good. Descendants from war torn nations will tell you they remember the effects of design during conflicts. <button class="ref" type="button" data-t="Japan’s kawaii rebrand">Gia</button> brings up the rebranding from Japan and <button class="ref" type="button" data-t="The same skills can help or harm">Crystal</button> mentions the powers of Nazi propaganda. Both incredibly powerful state actors during WWII, each contributed unforgettable design language and showcased a razor sharp precision when applying these when designing propaganda.</p>
+<p>Thankfully, design history isn’t linear. By way of us examining it with a more critical lens and planning for a more thoughtful future, we can shape our reality. From a global scale like a nationwide propaganda campaign, down to our own personal passion projects, we should examine and use design to influence for the better. As a conduit that conveys messages, it is imperative we continue to learn, recognize and appreciate new cultures and the parameters they set for us. A world that designs for all is a world we should all be striving for.</p>
+  </div>
+  <a class="go" href="#atlas">Explore the atlas below: every name above is a dot on the map.</a>
+</article>
+
+<style>
+.atlas{display:block;border-top:1px solid var(--line)}
+.fig{position:relative;min-height:0;height:clamp(300px,min(60vw,70svh),700px);background:radial-gradient(120% 90% at 50% 45%,#11365c 0%,var(--sea) 55%,var(--bg) 100%)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg text{font:14px "Hanken Grotesk",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.fig .n{font-size:13px;fill:var(--mute)}
+.pin{cursor:pointer;outline:none}
+.pin .dot{fill:var(--pink);stroke:var(--bg);stroke-width:2;transition:r .2s}
+.pin .ring{fill:none;stroke:var(--pink);stroke-width:1.5;opacity:0}
+.pin.on .ring,.pin:focus-visible .ring{opacity:1}
+.pin.on text.lab{fill:var(--sky)}
+.pin.sea .dot{fill:var(--sky)}
+.pin.sea .ring{stroke:var(--sky)}
+.note{position:absolute;left:16px;right:16px;bottom:12px;font-size:13px;color:var(--mute);margin:0}
+.ent{cursor:pointer;outline:none}
+.ent .e{stroke:var(--bg);stroke-width:1.5}
+.ent .sel{fill:none;stroke:var(--ink);stroke-width:1.5;opacity:0}
+.ent.on .sel,.ent:focus-visible .sel{opacity:1}
+.ent.off,.thr.off{opacity:.08;pointer-events:none}
+.ent.dim{opacity:.25}
+.thr{fill:none;stroke-width:1.5;stroke-dasharray:3 4;opacity:.5}
+.thr.hot{opacity:.95;stroke-width:2}
+.thr.dim{opacity:.07}
+.reg{cursor:pointer}
+.reg.on text{fill:var(--sky)}
+.fig svg text.sl{font-family:Newsreader,Georgia,serif;font-style:italic;font-size:17px;fill:var(--sky);letter-spacing:.02em}
+.reg{outline:none}
+.cap{opacity:0;pointer-events:none;transition:opacity .2s}
+.cap.show{opacity:1;pointer-events:auto;cursor:pointer}
+.fig svg .cap text.x{font:16px 'Hanken Grotesk',sans-serif;font-style:normal;fill:var(--mute)}
+.cap rect{fill:rgba(10,37,64,.92);stroke:var(--pink);stroke-width:1}
+.fig svg .cap text{font-family:Newsreader,Georgia,serif;font-style:italic;font-size:17px;fill:var(--ink);stroke:none}
+.view{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.view .seg{display:inline-flex}
+.tg{display:grid;gap:14px;grid-column:1/-1;align-content:start}
+@media(min-width:700px){.tg{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}.tg>.tgh,.tg>.tgd{grid-column:1/-1}}
+.tgh{margin:8px 0 0;font-size:17px;font-weight:600;display:flex;gap:10px;align-items:center}
+.tgh i{width:22px;height:0;border-top:2px dashed currentColor}
+.tgh span{color:var(--ink)}.tgh b{font-weight:400;color:var(--mute);font-size:14px}
+.tgd{margin:-6px 0 2px;font-family:Newsreader,Georgia,serif;font-style:italic;font-size:17px;line-height:1.45;color:var(--mute)}
+.ph .gq{cursor:pointer;font-family:Newsreader,Georgia,serif;font-style:italic;font-size:22px;line-height:1.3;margin:10px 0 4px;color:var(--ink);text-wrap:balance}
+.reg:focus-visible text{text-decoration:underline;text-underline-offset:4px}
+.reg.on text.sl{text-decoration:underline;text-underline-offset:4px}
+.cur{fill:none;stroke-width:2.2;stroke-dasharray:3 7;stroke-linecap:round;opacity:.9;animation:flow 5s linear infinite}
+.cur2{fill:none;stroke-width:12;opacity:.07;stroke-linecap:round;pointer-events:none}
+.cur.dim{opacity:.3}
+@keyframes flow{to{stroke-dashoffset:-100}}
+.halo{cursor:pointer;fill:rgba(143,211,255,.06);stroke:rgba(143,211,255,.35);stroke-dasharray:2 3}
+.lead{stroke:rgba(143,211,255,.45);stroke-width:1}
+.fig svg text.mn{font-size:13px;fill:var(--mute)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;padding:12px max(4vw,16px);border-top:1px solid var(--line)}
+.ctl h2{font-size:14px;font-weight:600;margin:0;color:var(--mute)}
+.threads{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tc{font:inherit;font-size:14px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 12px 6px 10px;min-height:40px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.tc i{width:18px;height:0;border-top:2px dashed currentColor;display:inline-block}
+.tc[aria-pressed=true]{background:var(--card);border-color:var(--sky)}
+.tc:focus-visible,.wk button:focus-visible,.wk input:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.wk{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.wk input{width:min(240px,50vw);accent-color:var(--pink);height:32px}
+.wk output{font-size:14px;color:var(--ink);white-space:nowrap;min-width:9.5em}
+.wk button{font:inherit;font-size:14px;color:#0a1a2c;background:var(--pink);border:0;border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.key{display:flex;gap:14px;font-size:13px;color:var(--mute);align-items:center;flex-wrap:wrap}
+.key svg{vertical-align:-2px;margin-right:4px}
+.card{cursor:pointer;transition:border-color .2s}
+.card:hover{border-color:rgba(143,211,255,.5)}
+.card.hit{border-color:var(--pink);box-shadow:0 0 0 1px var(--pink)}
+.ent.on .sel{stroke:var(--pink);stroke-width:2.5;animation:pulse 1.4s ease-out 2}
+@keyframes pulse{0%{stroke-opacity:1;stroke-width:6}100%{stroke-opacity:1;stroke-width:2.5}}
+.thr.far{opacity:.12}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0}
+.tb{font:inherit;font-size:14px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:8px;padding:7px 12px;min-height:40px;cursor:pointer}
+.tb[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#0a1a2c}
+.tb:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.hint{font-size:13px;color:var(--mute);margin:0;flex-basis:100%}
+.editing [contenteditable]{outline:1px dashed rgba(255,92,138,.7);outline-offset:3px;border-radius:3px;cursor:text}
+.editing [contenteditable]:focus{outline:2px solid var(--pink);background:rgba(255,92,138,.06)}
+.loc{display:inline-block;font:inherit;font-size:14px;color:var(--sky);background:none;border:0;padding:8px 0 0;cursor:pointer;min-height:36px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.tag{font-size:13px;color:var(--mute);display:inline-flex;gap:6px;align-items:center}
+.tag i{width:14px;height:0;border-top:2px dashed;display:inline-block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:14px max(4vw,16px);border-top:1px solid var(--line);justify-content:center}
+.chip{font:inherit;font-size:15px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:9px 14px;min-height:44px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#0a1a2c}
+.chip:focus-visible,.seg button:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+</style>
+<section class="ctl" aria-label="Map controls">
+  <div class="view"><h2>Entries</h2>
+      <div class="seg" id="kind" role="group" aria-label="Show">
+        <button type="button" data-k="all" aria-pressed="true">Both</button>
+        <button type="button" data-k="Excerpt" aria-pressed="false">Excerpts</button>
+        <button type="button" data-k="Response" aria-pressed="false">Responses</button>
+      </div>
+      <div class="seg" id="sort" role="group" aria-label="Sort"><button type="button" data-s="region" aria-pressed="true">By region</button><button type="button" data-s="thread" aria-pressed="false">By thread</button></div>
+  </div>
+  <div class="threads" id="threads" role="group" aria-label="Threads"><h2>Threads</h2></div>
+  <div class="wk"><h2>Seminar week</h2><input type="range" id="wk" min="1" max="9" step="1" value="9" aria-label="Show entries up to week"><output id="wko" for="wk"></output><button type="button" id="play">Play the semester</button></div>
+  <div class="key"><span><svg width="12" height="12" aria-hidden="true"><rect x="2" y="2" width="8" height="8" transform="rotate(45 6 6)" fill="none" stroke="#8fd3ff" stroke-width="2"/></svg>Excerpt (a reading)</span><span><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="#ff5c8a"/></svg>Response (a classmate)</span><span><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="6" fill="none" stroke="#8fd3ff" stroke-dasharray="2 2"/></svg>Ringed dots belong to no single region; each floats in the water nearest the places it connects</span></div>
+</section>
+<main class="atlas" id="atlas">
+  <div class="fig" id="fig"><svg id="map" role="img" aria-label="World map with pins for each region in the collection"></svg><p class="note" id="note">Loading map outlines…</p></div>
+
+<style>
+.panel{background:var(--bg);border-top:1px solid var(--line)}
+.ph{padding:24px max(4vw,16px) 12px;border-bottom:1px solid var(--line);max-width:1240px;margin:0 auto}
+.ph p{max-width:70ch}
+.ph h2{margin:0;font-weight:300;font-size:32px;line-height:1.05;letter-spacing:-.02em}
+.ph p{margin:6px 0 12px;color:var(--mute);font-size:15px}
+.seg{display:flex;gap:4px;background:var(--card);border-radius:10px;padding:4px;width:max-content;max-width:100%}
+.seg button{font:inherit;font-size:14px;color:var(--mute);background:transparent;border:0;border-radius:7px;padding:8px 12px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--hi);color:var(--ink)}
+.list{padding:20px max(4vw,16px) 36px;display:grid;gap:16px;align-content:start;max-width:1240px;margin:0 auto}
+@media(min-width:700px){.list{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0}
+.kind{font-size:13px;color:var(--sky);margin:0 0 6px}
+.card h3{margin:0 0 8px;font-size:17px;font-weight:600;line-height:1.3}
+.card .q{font-family:Newsreader,Georgia,serif;font-style:italic;font-size:17px;line-height:1.5;margin:0}
+.card .r{margin:0;font-size:16px}
+.card p+p{margin-top:10px}
+.by{margin:12px 0 0;font-size:14px;color:var(--ink)}
+.by span{color:var(--mute)}
+.cite{margin:6px 0 0;font-size:13px;color:var(--mute);overflow-wrap:anywhere}
+.cite a{color:var(--sky)}
+.more{font:inherit;font-size:14px;color:var(--sky);background:none;border:0;padding:6px 0 0;cursor:pointer;min-height:32px}
+.empty{color:var(--mute)}
+</style>
+  <nav class="chips" id="chips" aria-label="Regions"></nav>
+  <section class="panel" aria-live="polite">
+    <div class="ph">
+      <h2 id="ptitle">All regions</h2>
+      <p id="gq" class="gq"></p>
+      <p id="pdesc"><span id="gd"></span> <span id="pcount"></span></p>
+      <div class="tools"><button class="tb" type="button" id="edit" aria-pressed="false">Edit text</button><button class="tb" type="button" id="copy" hidden>Copy edits</button><button class="tb" type="button" id="reset" hidden>Reset edits</button><p class="hint" id="hint" hidden>Click any card title, preview or region subtitle to rewrite it. Pick a region to edit its name and subtitle. Edits save in this browser only; copy them to me to make them permanent.</p></div>
+    </div>
+    <div class="list" id="list"></div>
+  </section>
+</main>
+
+<style>
+.foot{padding:20px max(4vw,16px) 32px;border-top:1px solid var(--line);color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.foot a{color:var(--sky);align-self:end}
+.colo{max-width:68ch}
+.colo h2{font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:400;font-size:20px;color:var(--ink);margin:0 0 6px}
+.colo p{margin:0 0 8px}
+</style>
+<footer class="foot">
+  <div class="colo"><h2>Colophon</h2>
+    <p>By Valerie Hui. Essay, selection and organisation by the author; excerpts and responses by classmates in the Visual Culture Seminar, Parsons School of Design, Fall 2026, credited on each entry.</p>
+    <p>Set in Newsreader and Hanken Grotesk. Map drawn in the Equal Earth projection. Borders are dashed because the ones that matter here don't show on maps.</p>
+  </div>
+  <a href="https://app.notion.com/p/Invisible-Borders-A-Compendium-on-Culture-Power-Digital-Design-41cf9ed6fcda81c4abdce17da2501487">Read the full compendium and essay in Notion</a>
+</footer>
+
+<script>
+window.echarts={registerMap:function(n,g){window.__world=g;if(window.__worldReady)window.__worldReady();}};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/echarts@4.9.0/map/js/world.js" onerror="var s=document.createElement('script');s.src='https://unpkg.com/echarts@4.9.0/map/js/world.js';s.onerror=function(){window.__worldFail=1;if(window.__worldReady)window.__worldReady();};document.body.appendChild(s);"></script>
+<script>
+{
+const B='Butler, Octavia E. “A Few Rules for Predicting the Future.” Essence, May 2000. Reprinted by Common Good Collective, May 7, 2020. https://commongood.cc/reader/a-few-rules-for-predicting-the-future-by-octavia-e-butler/.';
+const Y='Yu, Phoebe. “Japanese Web Design: Weird, but It Works. Here’s Why.” YouTube video, 11:48. July 15, 2024. https://www.youtube.com/watch?v=vi8pyS076a8.';
+const R=(who,wk)=>'In response to '+who+', Visual Culture Seminar, Week '+wk+', Parsons School of Design, Fall 2026.';
+const E='Excerpt',S='Response';
+const D=[
+{t:'Why bank apps are blue and green',k:S,by:'Jiho',r:'Korea',src:R('Felix',2),x:'I actually thought this was a good point. Not only in the States but also in Korea, bank apps heavily feature blue or green tones, which made me think there must be a good reason why so many people statistically rely on blue. Using a recognizable, symbolic color helps people remember the app much better than using unfamiliar colors they rarely see, or using almost no color at all.'},
+{t:'KakaoTalk vs. Line',k:S,by:'Jiho',r:'Korea',src:R('Valerie',4),x:'She said about cultural differences in messaging apps.|To talk more about with her thoughts, I was thinking about how cultural things are gonna be affective with messaging apps. In Korea, more than 95 percent of Korean uses an app called Kakaotalk, and in Japan more than 80 percent of Japanese people uses the Line app to message. As a Korean, I never used whatsapp or imessage since only few of my friends use them. [...]'},
+{t:'Temu, Shein, and Korean impatience',k:S,by:'Claire',r:'Korea',src:R('Alaia',5),x:'As a user of Chinese apps like Temu and Shein, I’ve always been curious about why they have so much content and endless pop-ups. [...] It also makes sense that this is a deliberate design tactic to keep users on the app longer and encourage extra purchases. Another interesting point I’d like to mention is that even though Korea, China, and Japan are neighboring countries with similar cultures, Korea usually doesn’t have heavy-context platforms, especially in mobile apps. I assume Koreans prefer efficiency and a fast-paced culture where people just can’t wait or lack the patience for multiple steps and ads to reach their goal. [...]'},
+{t:'Japan’s kawaii rebrand',k:S,by:'Gia',r:'Japan',src:R('Yuann',1),x:'She said that design is used in wars as propaganda and it’s interesting to see how each side portrays their propaganda to get people on board.|I agree that countries do use design as a way of propaganda. For example Japan after world war 2 they were seen as the bad guys however they did a whole rebrand of “kawaii” aesthetic to change their image and to get people to forget about their role in world war 2.'},
+{t:'Convenience measured by inconvenience avoided',k:E,by:'Jun Hee',r:'Japan',src:Y,x:'“The Japanese user often measures convenience by the amount of inconvenience they avoid causing to others rather than solely the time or effort saved for themselves.” (viewer comment by Riccardo P., quoted in the video)'},
+{t:'Apple Pay helps me help other people',k:E,by:'Fan',r:'Japan',src:Y,x:'Let’s say you’re at McDonald’s, you’re using Apple Pay to get your McFlurry and fries. The American user might be like, this is super convenient, my wallet is lighter, I’m carrying less coins when I tap, and I don’t feel like I’m spending money if you’re a Japanese user, you might think Apple Pay is very convenient because it helps me not hold up the line for other people. I don’t have to fumble through my coins, make everyone wait. Apple Pay helps me help other people.'},
+{t:'Amazon Japan adds friction',k:E,by:'Crystal',r:'Japan',src:Y,x:'Ricky found that when designing for Amazon in Japan he actually had to redesign the entire user journey, creating slightly more friction by providing more information to the customers. And this extra friction is not a problem at all if it means more information.'},
+{t:'Design with culture in mind',k:E,by:'Jasmine',r:'Japan',src:Y,x:'Design with culture in mind. I mean, at the end of the day, to better work with everyone around us, perspectives and ideas.'},
+{t:'Consume content with culture and psychology in mind',k:E,by:'Hannah',r:'Japan',src:Y,x:'Visit a website or use a product think of why it’s designed in that way from a cultural perspective. I invite all of us to consume content with culture and psychology in mind ... because understanding the design behind websites will help us all become less emotionally reactive.'},
+{t:'Taobao: intentionally complicated',k:S,by:'Crystal',r:'China',src:R('Alaia',5),x:'[Some] websites in China, like Taobao, can be intentionally complicated, with things like mini games and discount systems that encourage people to stay on the app longer and even to return daily. They were highlighting the fact that another East Asian country has similar designs like in Japan which are very different from what we might normally think of as “good” UX.'},
+{t:'Putting up with the clutter',k:S,by:'Linzhuo',r:'China',src:R('Hannah',5),x:'[...] Compared with apps and websites in the US, those in China often feel more complex, with more small tabs, pop-ups, and pages. Even when people find this frustrating, the dominance of major companies means there may be no suitable, simpler alternative. They end up putting up with the clutter. [...]'},
+{t:'Red is lucky, white is for weddings (and funerals)',k:S,by:'Gia',r:'China',src:R('Felix',2),x:'I do agree, as we all know that red is lucky in China and I don’t see that changing anytime soon. Some cultures see white as happiness like for a wedding but then in other cultures when you die everyone wears white.'},
+{t:'Everyone went back to WhatsApp',k:S,by:'Matias',r:'Europe',src:R('Felix',7),x:'Felix mentioned that Europe tried to adapt with a different messaging service because WhatsApp is their primary messaging platform, but the other site couldn’t handle the web traffic new users brought, and everyone ultimately went back to WhatsApp.|I am always very interested in seeing different perspectives and trends from other countries, and it just goes to show how the market is well dominated by these huge companies. Very few companies are set up properly to handle the amount of traffic that “ethical” solutions bring because people want seamless and immediate solutions and even a better experience. [...] The main idea is that users must commit to these decisions and trust that, with a little time, these more ethical companies can actually start making a difference and can outperform and/or disrupt.'},
+{t:'The same skills can help or harm',k:S,by:'Crystal',r:'Europe',src:R('another student',1),x:'I found it interesting how another student connected the Nazis’ use of design to the responsibility designers have today, especially how much influence design can have on people and their actions. [...] It also made me think about how the same design skills that can be used to create something helpful can also be used to influence, manipulate, or potentially harm people depending on the intention behind them.'},
+{t:'To spot it here at home',k:E,by:'Matias',r:'United States',src:B,x:'“It’s easy enough to spot this horror when it happens elsewhere in the world or elsewhere in time. But if we are to spot it here at home, to spot it before it can grow and do its worst, we must pay more attention to history.”'},
+{t:'Count on the surprises',k:E,by:'Jonathan',r:'United States',src:B,x:'I was speaking to a group of college students not long ago, and I mentioned the fear we’d once had of nuclear war with the Soviet Union. [...] No matter how hard we try to foresee the future, there are always these surprises. The only safe prediction is that there always will be. [...] Because, most of all, our tomorrow is the child of our today.'},
+{t:'Beast or virus',k:E,by:'Natay',r:'United States',src:'Then & Now. “Metaphors We Live By: George Lakoff and Mark Johnson.” YouTube video. February 14, 2020. https://www.youtube.com/watch?v=lYcQcwUfo8c.',x:'Sarah Higginbotham examines metaphors of violence. She cites a study in which readers were given a fictional newspaper article reporting that Addison City experienced a 19% rise in crime and a 52% rise in the murder rate in 2004. Two nearly identical versions were distributed. One described crime as a beast ravaging the city, while the other described it as a virus ravaging the city. Afterward, 71% of those who read the beast version supported enforcement strategies, compared with only 54% who read the virus version. Beasts seem evil: they have agency, are large, and can be attacked. A virus, however, has very different connotations.'},
+{t:'Not charity',k:S,by:'Jonathan',r:'West / Global South',src:R('Felix',9),x:'They were responding to a question in what they disagreed in the book Atlas of AI. It was in the notion that companies providing jobs to the “third” world countries is then doing good and that if they were to take away those jobs then they are doing a disservice to this population.|Maybe would have loved to hear more on such a nuanced topic but we should not act like western countries are doing these nations charity. They are exploiting cheaper land and a labor force in order to valorize their capital, a tale as old as time in the story of Western Imperialism.'},
+{t:'Same eleven colours, different meanings',k:E,by:'Hannah',r:'Across borders',src:'Pater, Ruben. The Politics of Design: A (Not So) Global Manual for Visual Communication. Amsterdam: BIS Publishers, 2016.',x:'Research shows that ninety-eight languages have words for the same eleven basic colors; however the meaning a colour may have can be very different. There are conflicting theories on whether the cultural meanings of colors can be categorised. Meanings can change over time and depend on the context.'},
+{t:'No absolute colour',k:S,by:'Charitaa',r:'Across borders',src:R('Juliette',2),x:'She was talking about colour and that it is influenced by a certain time and the space that it’s in. There is no absolute colour though.|I thought it was interesting because I’ve never thought about how another person might perceive the exact same colours. [...] Our perception of colour and what it represents changes drastically based on eras, cultural backgrounds and physical environments. It’s not just a simple physical property, in design it’s a visual language and we as designers can shape the language. Yes, you can stick to what is generally acceptable but like everything else, we can change the trend.'},
+{t:'Design as translation',k:S,by:'Hyunjin',r:'Across borders',src:R('Simrin',1),x:'They said something about designing for the user for their best experience and to eliminate any possibility of misleading and navigating the users into a wrong path.|Then this got me thinking how design is so much similar to a spoken language and based on how and who’s translating the idea, the outcome may differ entirely and may cause unintended consequences.'},
+{t:'Designing from a different cultural background',k:S,by:'Hannah',r:'Across borders',src:R('Jasmine',5),x:'She was talking about how her approach of designing changed because she has a different cultural background. So for her and where she is from it is normal to have a lot of information on a website and that’s what she is/was used to.|It really relates to what Phoebe Yu said in her video. I think it’s important to keep culture in mind while designing or seeing designs to fully understand why something might be designed in certain way. It also made me think about how designers have to balance their own cultural backgrounds with the needs of the people they are designing for. For example, if she would move back, would she change her approach to design again based on a different audience or would she keep some of the approaches she developed while designing in a different cultural environment?'},
+{t:'Writing as power',k:E,by:'Jun Hee',r:'Across borders',src:'Le Guin, Ursula K. “Telling Is Listening.” In The Wave in the Mind: Talks and Essays on the Writer, the Reader, and the Imagination, 185–205. Boston: Shambhala, 2004.',x:'With printing, literacy quite soon developed from a special craft, useful to privileged men to increase their knowledge and power, into a basic tool, a necessity for ordinary existence for ordinary people, particularly if they were seeking not to be poor and powerless.|And so effective is printed writing as a tool that those of us who use it have tended to privilege it as the most valid form of human communication. Writing has changed us, the way all our tools change us, till we have come to take it for granted that speech doesn’t matter; words don’t count till they’re written down. “I give you my word” doesn’t count for much until I’ve signed the contract. And we judge an oral culture, a culture that does not use writing, as essentially inferior, calling it “primitive”.'},
+{t:'Your attention is the commodity',k:E,by:'Andrea',r:'Across borders',src:'Woellner, Sally. “Dark Patterns: How Design Seeks to Control Us.” Filmed November 2021 at TEDxSydney. TED video. https://www.ted.com/talks/sally_woellner_dark_patterns_how_design_seeks_to_control_us.',x:'Your attention is the most valuable commodity in our modern digital ecosystem. If they have your attention, if they can keep you on the app or their website, they can gather more data about you. They can sell more data on to Data Brokers. They can give you more advertising and they can make more money off you. That’s why all of these companies are so desperate to get your time and attention. And that’s why their designers have been pushed to such extremes to try and keep your attention.'},
+{t:'Be alert to those to whom it is directed',k:E,by:'Felix',r:'Across borders',src:'Martens, Karel. “What Design Means for Me.” In Printed Matter / Drukwerk, edited by Robin Kinross, Jaap van Triest, and Karel Martens. London: Hyphen Press, 1996.',x:'Further, the designer should see the import of the job and be alert to those to whom it is directed, to come to the right choices.'},
+{t:'You are only as intentional as you are informed',k:E,by:'Hannah',r:'Across borders',src:'Hall, Erika. “A Design Research Framework.” Mule Design (blog), October 25, 2022. https://www.muledesign.com/blog/design-research-framework.',x:'Focusing on “the user” exclusively is an easy way to forget about the wider context around that user. And that’s how you get ants, and a lot of otherwise well-meaning designers participating in unsustainable and unethical businesses. Word choice matters. Design is the application of intention, and you are only as intentional as you are informed.'},
+{t:'Empire and ashes',k:E,by:'Hannah',r:'Across borders',src:B,x:'Of course, writing novels about the future doesn’t give me any special ability to foretell the future. But it does encourage me to use our past and present behaviors as guides to the kind of world we seem to be creating. The past, for example, is filled with repeating cycles of strength and weakness, wisdom and stupidity, empire and ashes.'},
+{t:'To study history is to study humanity',k:E,by:'Gia',r:'Across borders',src:B,x:'“To study history is to study humanity. And to try to foretell the future without studying history is like trying to learn to read without bothering to learn the alphabet.”'},
+{t:'The straight-line prediction',k:E,by:'Joey',r:'Across borders',src:B,x:'“How many combinations of unintended consequences and human reactions to them does it take to detour us into a future that seems to defy any obvious trend? Not many. That’s why predicting the future accurately is so difficult. Some of the most mistaken predictions I’ve seen are of the straight-line variety, that’s the kind that ignores the inevitability of unintended consequences, ignores our often less-than-logical reactions to them, and says simply, ‘In the future, we will have more and more of whatever’s holding our attention right now.’ [...] Superstition, depression and fear play major roles in our efforts at prediction.”'},
+{t:'Embracing the uncertain nature of change',k:S,by:'Joey',r:'Across borders',src:R('class discussion',1),x:'[...] She is gesturing toward a fallacy in thinking of history as a straight line of inevitability and the psychology of using the fixed perspective of the present moment to make broad claims about the future. She is also stressing the importance of recognizing history as teaching us to interpret patterns and learn from them in order to situate ourselves, but above all to embrace the uncertain nature of change. With this in mind, it’s possible to maintain a healthy balance of pessimism and optimism, and ultimately hold on to hope.'},
+{t:'Learn from history, then transcend it',k:S,by:'Jasmine',r:'Across borders',src:R('Matias',1),x:'I think this idea really makes me think deeply about the process and the consequences when doing design. History is something we can learn from, and history is also something we should try to transcend. I think design is not only a way to solve problems, but also a way to create a better future.'}
+];
+// week each entry was submitted, from the seminar response sheet
+const WK={'Why bank apps are blue and green':2,'KakaoTalk vs. Line':4,'Temu, Shein, and Korean impatience':5,'Japan’s kawaii rebrand':1,'Convenience measured by inconvenience avoided':3,'Apple Pay helps me help other people':4,'Amazon Japan adds friction':4,'Design with culture in mind':5,'Consume content with culture and psychology in mind':4,'Taobao: intentionally complicated':5,'Putting up with the clutter':5,'Red is lucky, white is for weddings (and funerals)':2,'Everyone went back to WhatsApp':7,'The same skills can help or harm':1,'To spot it here at home':1,'Count on the surprises':1,'Beast or virus':4,'Not charity':9,'Same eleven colours, different meanings':8,'No absolute colour':2,'Design as translation':1,'Designing from a different cultural background':5,'Writing as power':3,'Your attention is the commodity':7,'Be alert to those to whom it is directed':3,'You are only as intentional as you are informed':3,'Empire and ashes':1,'To study history is to study humanity':1,'The straight-line prediction':1,'Embracing the uncertain nature of change':1,'Learn from history, then transcend it':1};
+D.forEach(e=>e.w=WK[e.t]||1);
+const OK='ib-edits-v1';let O={e:{},g:{},t:{}};
+try{const raw=localStorage.getItem(OK);if(raw){const v=JSON.parse(raw);if(v&&v.e&&v.g){O=v;O.t=O.t||{};}}}catch(err){}
+const saveO=()=>{try{localStorage.setItem(OK,JSON.stringify(O));}catch(err){}};
+const dT=e=>(O.e[e.t]&&O.e[e.t].t)||e.t;
+const dX=e=>(O.e[e.t]&&O.e[e.t].x)||e.x;
+// threads: ideas that connect entries across regions
+const T=[
+{id:'colour',d:'Colour looks universal, but its meaning is local: the same blue reads as trust in one place and as nothing in another.',n:'Colour and meaning',c:'#ffd166',m:['Why bank apps are blue and green','Red is lucky, white is for weddings (and funerals)','Same eleven colours, different meanings','No absolute colour','Design as translation']},
+{id:'context',d:'What counts as good UX depends on how much information a culture expects before it acts.',n:'High-context design',c:'#7ee0b5',m:['Temu, Shein, and Korean impatience','Taobao: intentionally complicated','Putting up with the clutter','Amazon Japan adds friction','Apple Pay helps me help other people','Convenience measured by inconvenience avoided','Design with culture in mind','Consume content with culture and psychology in mind','Designing from a different cultural background']},
+{id:'platforms',d:'A few platforms hold whole populations, and design keeps people there by holding their attention.',n:'Platforms and attention',c:'#8fd3ff',m:['KakaoTalk vs. Line','Everyone went back to WhatsApp','Putting up with the clutter','Your attention is the commodity','Temu, Shein, and Korean impatience','Not charity']},
+{id:'power',d:'Design has long been a tool of states and companies, from a post-war rebrand to the metaphor that frames a crime.',n:'Design as power',c:'#ff5c8a',m:['Japan’s kawaii rebrand','The same skills can help or harm','Beast or virus','Writing as power','Not charity']},
+{id:'history',d:'The future rarely follows a straight line, so designers have to read history for its patterns.',n:'History isn’t linear',c:'#c9b6ff',m:['Empire and ashes','To study history is to study humanity','The straight-line prediction','To spot it here at home','Count on the surprises','Embracing the uncertain nature of change','Learn from history, then transcend it','Japan’s kawaii rebrand']},
+{id:'care',d:'Because design shapes behaviour, designers answer for who they design for and what they leave out.',n:'The designer’s responsibility',c:'#f4f8fc',m:['The same skills can help or harm','Be alert to those to whom it is directed','You are only as intentional as you are informed','Design as translation','Learn from history, then transcend it']}
+];
+const threadsOf=e=>T.filter(t=>t.m.includes(e.t));
+const SEA={'Empire and ashes':'history','To study history is to study humanity':'history','The straight-line prediction':'history','Embracing the uncertain nature of change':'history','Learn from history, then transcend it':'history','Same eleven colours, different meanings':'meaning','No absolute colour':'meaning','Design as translation':'meaning','Designing from a different cultural background':'meaning','Writing as power':'power','Your attention is the commodity':'power','Be alert to those to whom it is directed':'power','You are only as intentional as you are informed':'power'};
+const inG=(e,g)=>e.r===g.r&&(!g.sea||SEA[e.t]===g.sea);
+const regOf=e=>G.find(g=>inG(e,g));
+const cnt=g=>D.filter(e=>inG(e,g)).length;
+const gN=g=>(O.g[g.id]&&O.g[g.id].r)||g.nm||g.r;
+const gD=g=>(O.g[g.id]&&O.g[g.id].d)||g.d;
+const gQ=g=>(O.g[g.id]&&O.g[g.id].q)||g.q;
+const tD=t=>(O.t[t.id]&&O.t[t.id].d)||t.d;
+let sortBy='region';
+let edit=false,hov=null;
+// regions: true location, cluster offset in px (to keep neighbours apart), label side
+const G=[
+{id:'korea',q:'When one app holds a whole country, who is the design really for?',r:'Korea',ll:[127.8,36.4],off:[-6,-44],d:'Colour codes and messaging monopolies: blue banks, KakaoTalk, and an appetite for speed.',names:['Korea','South Korea','Republic of Korea']},
+{id:'japan',q:'Is convenience about saving my time, or sparing yours?',r:'Japan',ll:[138.6,36.2],off:[52,14],d:'High-context web design, convenience as consideration for others, and a nation rebranded through kawaii.',names:['Japan']},
+{id:'china',q:'Is clutter bad design, or design for a different reader?',r:'China',ll:[104,33],off:[-24,26],d:'Busy super-apps, games for discounts, and colour meanings that hold firm.',names:['China']},
+{id:'europe',q:'Who answers for design that persuades millions?',r:'Europe',ll:[10,50],off:[0,-6],d:'Platform lock-in with WhatsApp, and design as wartime propaganda.',names:['France','Germany','United Kingdom','Spain','Italy','Netherlands','Belgium','Poland','Sweden','Norway','Finland','Denmark','Switzerland','Austria','Portugal','Ireland','Czech Rep.','Czech Republic','Czechia','Hungary','Romania','Greece','Bulgaria','Serbia','Croatia','Slovakia','Slovenia','Ukraine','Belarus','Lithuania','Latvia','Estonia','Bosnia and Herz.','Albania','Macedonia','North Macedonia','Moldova','Montenegro','Luxembourg','Iceland','Kosovo']},
+{id:'united-states',q:'Do the stories we tell about the future decide the one we build?',r:'United States',ll:[-98,39],off:[0,0],d:'Butler’s warnings about home, and how a single metaphor tips a vote.',names:['United States','United States of America']},
+{id:'global-south',q:'Who profits when design and labour cross borders?',r:'West / Global South',ll:[20,2],off:[0,0],d:'Who profits when work is moved across borders.',names:[],flows:['united-states','europe']},
+{id:'across',q:'Can any design choice mean the same thing everywhere?',r:'Across borders',float:1,ll:[0,0],off:[0,0],d:'Ideas that belong to no single place. Each floats in the open water nearest the regions its threads connect.',names:[]}
+];
+// notes drawn on the map, taken from the entries themselves
+const NOTES=[
+{at:[150,80],to:'korea',sw:[],t:'KakaoTalk: 95% of Koreans',s:'per Jiho'},
+{at:[163,20],to:'japan',sw:[],t:'LINE: 80% of Japanese',s:'per Jiho'},
+{at:[112,2],to:'china',sw:['#d62828','#ffffff'],t:'Red for luck; white for',s:'weddings or funerals (Gia)'},
+{at:[-124,66],to:'united-states',sw:['#1f5fd1','#1f9d55'],t:'Blue and green bank apps',s:'Korea and the US (Jiho)'},
+{at:[28,68],to:'europe',sw:[],t:'Back to WhatsApp',s:'per Matias'}
+];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const link=s=>esc(s).replace(/https?:\/\/[^\s]+?(?=\.?$|\.?\s)/g,u=>'<a href="'+u+'">'+u+'</a>');
+let cur=null,kind='all',th=null,wk=9,selI=null;
+const count=r=>D.filter(e=>e.r===r).length;
+const nE=D.filter(e=>e.k===E).length,nS=D.filter(e=>e.k===S).length;
+function card(e,i){
+  const x=dX(e),paras=x.split('|');
+  const long=!edit&&x.length>420;const ce=edit?' contenteditable="true" spellcheck="true"':'';
+  const body=paras.map(p=>'<p class="'+(e.k===E?'q':'r')+'">'+esc(p)+'</p>').join('');
+  const resp=e.k===S?esc(e.src.replace(/^In response to /,'responding to ').replace(/, Visual Culture Seminar, /,', ').replace(/, Parsons School of Design, Fall 2026\./,'')):'';
+  const tags='<div class="tags">'+threadsOf(e).map(t=>'<span class="tag" style="color:'+t.c+'"><i></i><span style="color:var(--mute)">'+esc(t.n)+'</span></span>').join('')+'</div>';
+  return '<article class="card'+(i===selI?' hit':'')+'" data-i="'+i+'"><p class="kind">'+(e.k===E?'Excerpt':'Response')+' · '+esc(gN(regOf(e)))+' · week '+e.w+'</p><h3 class="et"'+ce+'>'+esc(dT(e))+'</h3><div class="body"'+ce+(long?' style="max-height:9.5em;overflow:hidden"':'')+'>'+body+'</div>'+(long?'<button class="more" type="button">Read all</button>':'')+
+  (e.k===E?'<p class="by">Selected by '+esc(e.by)+'</p><p class="cite">'+link(e.src)+'</p>':'<p class="by">'+esc(e.by)+' <span>'+resp+'</span></p>')+tags+'<button class="loc" type="button">Show on map</button></article>';
+}
+const vis=e=>e.w<=wk;
+function render(){
+  const g=G.find(x=>x.id===cur),t=T.find(x=>x.id===th);
+  const pt=$('#ptitle');pt.textContent=g&&t?gN(g)+': '+t.n:g?gN(g):t?t.n:'All entries';
+  const gdEl=$('#gd');gdEl.textContent=g&&!t?gD(g):t&&!g?tD(t):'';
+  const gqEl=$('#gq');gqEl.textContent=g&&!t?gQ(g):'';gqEl.hidden=!(g&&!t);
+  [pt,gdEl,gqEl].forEach(n=>{if(edit&&((g&&!t)||(n===gdEl&&t&&!g)))n.setAttribute('contenteditable','true');else n.removeAttribute('contenteditable');});
+  const rows=D.map((e,i)=>[e,i]).sort((a,b)=>G.indexOf(regOf(a[0]))-G.indexOf(regOf(b[0]))||a[0].w-b[0].w).filter(([e])=>vis(e)&&(!g||inG(e,g))&&(!t||t.m.includes(e.t))&&(kind==='all'||e.k===kind));
+  const regs=t?[...new Set(D.filter(e=>t.m.includes(e.t)).map(e=>gN(regOf(e))))]:[];
+  $('#pcount').textContent=g&&!t?rows.length+' shown.':t?'Runs through '+regs.join(', ')+'. '+rows.length+' shown.':'Select a region, a dot or a thread. '+rows.length+' of '+D.length+' entries shown'+(wk<9?', up to week '+wk:'')+'.';
+  $('.panel').classList.toggle('editing',edit);
+  const ce=edit?' contenteditable="true" spellcheck="true"':'';
+  if(!rows.length)$('#list').innerHTML='<p class="empty">Nothing here yet for these filters.</p>';
+  else if(sortBy==='thread')$('#list').innerHTML=(t?[t]:T).map(tt=>{const rr=rows.filter(([e])=>tt.m.includes(e.t));if(!rr.length)return '';
+    return '<section class="tg"><h3 class="tgh" style="color:'+tt.c+'"><i></i><span>'+esc(tt.n)+'</span> <b>'+rr.length+'</b></h3>'+(t?'':'<p class="tgd" data-t="'+tt.id+'"'+ce+'>'+esc(tD(tt))+'</p>')+rr.map(([e,i])=>card(e,i)).join('')+'</section>';}).join('');
+  else $('#list').innerHTML=rows.map(([e,i])=>card(e,i)).join('');
+  document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',String((c.dataset.id||null)===cur)));
+  document.querySelectorAll('.tc').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.id===th)));
+  $('#wko').textContent=wk>=9?'All weeks':'Weeks 1–'+wk+' · '+D.filter(vis).length+' entries';
+  paint();
+}
+function paint(){
+  const t=T.find(x=>x.id===th);
+  document.querySelectorAll('.ent').forEach(n=>{const e=D[+n.dataset.i];n.classList.toggle('off',!vis(e));n.classList.toggle('dim',vis(e)&&((kind!=='all'&&e.k!==kind)||(t&&!t.m.includes(e.t))||(cur&&!inG(e,G.find(g=>g.id===cur)))));n.classList.toggle('on',+n.dataset.i===selI);});
+  document.querySelectorAll('.thr').forEach(p=>{const ok=vis(D[+p.dataset.a])&&vis(D[+p.dataset.b]);p.classList.toggle('off',!ok);const touch=selI!==null&&(+p.dataset.a===selI||+p.dataset.b===selI);p.classList.toggle('hot',(!!t&&p.dataset.t===th)||(!t&&touch));p.classList.toggle('dim',!!t&&p.dataset.t!==th);p.classList.toggle('far',!t&&selI!==null&&!touch);});
+  document.querySelectorAll('.card').forEach(c=>c.classList.toggle('hit',+c.dataset.i===selI));
+  document.querySelectorAll('.reg').forEach(r=>r.classList.toggle('on',r.dataset.id===cur));
+  document.querySelectorAll('.cap').forEach(c=>c.classList.toggle('show',c.dataset.id===(hov||cur||'across')));
+  document.querySelectorAll('.cur').forEach(c=>c.classList.toggle('dim',!!cur&&c.dataset.id!==cur));
+}
+function pick(id){cur=(id&&id!==cur)?id:null;selI=null;if(location.hash)history.replaceState(null,'',location.pathname+location.search);render();}
+function pickEntry(i){selI=i;const e=D[i];cur=regOf(e).id;if(th&&!T.find(x=>x.id===th).m.includes(e.t))th=null;render();const c=document.querySelector('.card[data-i="'+i+'"]');if(c)c.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});}
+$('#chips').innerHTML='<button class="chip" type="button" data-id="">All</button>'+G.map(g=>'<button class="chip" type="button" data-id="'+g.id+'">'+esc(gN(g))+' '+cnt(g)+'</button>').join('');
+$('#chips').addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(b)pick(b.dataset.id||null);});
+$('#threads').insertAdjacentHTML('beforeend',T.map(t=>'<button class="tc" type="button" data-id="'+t.id+'" aria-pressed="false" style="color:'+t.c+'"><i></i><span style="color:var(--ink)">'+esc(t.n)+'</span></button>').join(''));
+$('#threads').addEventListener('click',ev=>{const b=ev.target.closest('.tc');if(!b)return;th=th===b.dataset.id?null:b.dataset.id;selI=null;render();});
+$('#kind').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;kind=b.dataset.k;document.querySelectorAll('#kind button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render();});
+$('#list').addEventListener('click',ev=>{
+  const c=ev.target.closest('.card');if(c&&!ev.target.closest('a,.more')){const i=+c.dataset.i;if(ev.target.closest('.loc')){selI=i;paint();$('#fig').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});return;}selI=selI===i&&!edit?null:i;paint();return;}
+  const b=ev.target.closest('.more');if(!b)return;const d=b.previousElementSibling;const open=d.style.maxHeight==='none';d.style.maxHeight=open?'9.5em':'none';b.textContent=open?'Read all':'Show less';});
+$('#gq').addEventListener('click',()=>{if(edit)return;hov=null;cur=null;selI=null;render();});
+$('#sort').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;sortBy=b.dataset.s;document.querySelectorAll('#sort button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render();});
+function setEdit(on){edit=on;$('#edit').setAttribute('aria-pressed',String(on));$('#edit').textContent=on?'Done editing':'Edit text';['#copy','#reset','#hint'].forEach(s=>$(s).hidden=!on);render();}
+$('#edit').addEventListener('click',()=>setEdit(!edit));
+$('#reset').addEventListener('click',()=>{O={e:{},g:{},t:{}};saveO();render();draw();});
+$('#copy').addEventListener('click',async ev=>{const b=ev.currentTarget;const txt=JSON.stringify(O,null,2);try{await navigator.clipboard.writeText(txt);b.textContent='Copied';}catch(err){b.textContent='Copy failed: select and copy below';const ta=document.createElement('textarea');ta.value=txt;ta.rows=6;ta.style.cssText='width:100%;font:13px monospace;margin-top:8px';b.parentNode.appendChild(ta);}setTimeout(()=>b.textContent='Copy edits',1800);});
+const clean=s=>s.replace(/\u00a0/g,' ').trim();
+$('#list').addEventListener('focusout',ev=>{const n=ev.target;if(!edit||!n.hasAttribute('contenteditable'))return;
+  if(n.classList.contains('tgd')){const tt=T.find(x=>x.id===n.dataset.t);const v=clean(n.innerText);if(v&&v!==tt.d)O.t[tt.id]={d:v};else delete O.t[tt.id];saveO();return;}
+  const c=n.closest('.card');const e=D[+c.dataset.i];const o=O.e[e.t]||{};
+  if(n.classList.contains('et')){const v=clean(n.innerText);if(v&&v!==e.t)o.t=v;else delete o.t;}
+  else{const v=n.innerText.split(/\n+/).map(clean).filter(Boolean).join('|');if(v&&v!==e.x)o.x=v;else delete o.x;}
+  if(o.t||o.x)O.e[e.t]=o;else delete O.e[e.t];saveO();});
+$('.ph').addEventListener('focusout',ev=>{const n=ev.target;if(!edit||!n.hasAttribute('contenteditable'))return;
+  if(th&&!cur&&n.id==='gd'){const tt=T.find(x=>x.id===th);const v=clean(n.innerText);if(v&&v!==tt.d)O.t[tt.id]={d:v};else delete O.t[tt.id];saveO();return;}
+  if(!cur)return;const g=G.find(x=>x.id===cur);const o=O.g[g.id]||{};const v=clean(n.innerText);
+  if(n.id==='ptitle'){if(v&&v!==(g.nm||g.r))o.r=v;else delete o.r;}else if(n.id==='gq'){if(v&&v!==g.q)o.q=v;else delete o.q;}else{if(v&&v!==g.d)o.d=v;else delete o.d;}
+  if(o.r||o.d||o.q)O.g[g.id]=o;else delete O.g[g.id];saveO();draw();});
+['#list','.ph'].forEach(s=>$(s).addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.matches('h2[contenteditable],h3[contenteditable],#gd[contenteditable],#gq[contenteditable],.tgd[contenteditable]')){ev.preventDefault();ev.target.blur();}}));
+$('#wk').addEventListener('input',ev=>{wk=+ev.target.value;stop();render();});
+let timer=null;
+function stop(){if(timer){clearInterval(timer);timer=null;$('#play').textContent='Play the semester';}}
+$('#play').addEventListener('click',()=>{if(timer){stop();return;}wk=1;$('#wk').value=1;render();$('#play').textContent='Pause';timer=setInterval(()=>{if(wk>=9){stop();return;}wk++;$('#wk').value=wk;render();},1100);});
+document.querySelector('.cols').addEventListener('click',ev=>{const b=ev.target.closest('.ref');if(!b)return;const i=D.findIndex(e=>e.t===b.dataset.t);if(i<0)return;th=null;wk=9;$('#wk').value=9;pickEntry(i);$('#atlas').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});});
+if(location.hash&&location.hash!=='#atlas')history.replaceState(null,'',location.pathname+location.search);
+
+// map
+const svg=$('#map'),fig=$('#fig'),note=$('#note');
+function decode(j){
+  if(!j||!j.UTF8Encoding)return j;const sc=j.UTF8Scale||1024;
+  const dp=(c,o)=>{const out=[];let px=o[0],py=o[1];for(let i=0;i<c.length;i+=2){let x=c.charCodeAt(i)-64,y=c.charCodeAt(i+1)-64;x=(x>>1)^(-(x&1));y=(y>>1)^(-(y&1));x+=px;y+=py;px=x;py=y;out.push([x/sc,y/sc]);}return out;};
+  j.features.forEach(f=>{const g=f.geometry,o=g.encodeOffsets;if(g.type==='Polygon')g.coordinates=g.coordinates.map((r,i)=>dp(r,o[i]));else if(g.type==='MultiPolygon')g.coordinates=g.coordinates.map((p,i)=>p.map((r,k)=>dp(r,o[i][k])));});
+  j.UTF8Encoding=false;return j;
+}
+function wind(f){
+  const g=f.geometry;const fix=p=>{if(d3.geoArea({type:'Polygon',coordinates:p})>2*Math.PI)p.forEach(r=>r.reverse());return p;};
+  if(g.type==='Polygon')fix(g.coordinates);else if(g.type==='MultiPolygon')g.coordinates.forEach(fix);return f;
+}
+let world=null;
+function prep(){
+  if(world||!window.__world||!window.d3)return;
+  try{world=decode(window.__world);world.features.forEach(wind);note.textContent='';}catch(err){world=null;note.textContent='Map outlines could not be drawn; dots show approximate positions.';}
+}
+function draw(){
+  if(!window.d3){note.textContent='The map library did not load. Use the region buttons to browse.';fig.style.minHeight='0';render();return;}
+  prep();
+  if(!world&&window.__worldFail)note.textContent='Map outlines could not load; dots show approximate positions.';
+  const W=fig.clientWidth,H=fig.clientHeight;if(!W||!H)return;
+  const small=W<620,k=small?.7:1;
+  const frame={type:'MultiPoint',coordinates:[[-125,64],[172,64],[-125,-40],[172,-40],[10,72],[40,-42]]};
+  const pad=small?12:24;
+  const pr=d3.geoEqualEarth().rotate([-20,0]).fitExtent([[pad,pad+6],[W-pad,H-pad-20]],frame);
+  const path=d3.geoPath(pr);
+  const hiNames=new Set(G.flatMap(g=>g.names));
+  let s='<defs>'+G.filter(g=>g.cur).map(g=>'<marker id="ah-'+g.id+'" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L8,5 L1,9" fill="none" stroke="'+g.col+'" stroke-width="1.6"/></marker>').join('')+'</defs>';
+  s+='<path d="'+path(d3.geoGraticule10())+'" fill="none" stroke="rgba(143,211,255,.07)" stroke-width="1"/>';
+  if(world)s+=world.features.map(f=>{const hi=hiNames.has(f.properties&&f.properties.name);return '<path d="'+(path(f)||'')+'" fill="'+(hi?'var(--hi)':'var(--land)')+'" stroke="rgba(143,211,255,'+(hi?'.55':'.28')+')" stroke-width=".7" stroke-dasharray="2 3"/>';}).join('');
+  // cluster centres and entry positions (sunflower layout)
+  const C={},Pt=[];const step=(small?10:14.5);
+  G.forEach(g=>{const p=pr(g.ll);const o=small&&g.id==='japan'?[8,40]:g.off;C[g.id]={x:p[0]+o[0]*k,y:p[1]+o[1]*k,ax:p[0],ay:p[1]};});
+  const CP={};
+  G.forEach(g=>{const c=C[g.id];const ids=D.map((e,i)=>inG(e,g)?i:-1).filter(i=>i>=0);
+    if(g.float){c.rad=0;return;}
+    if(g.cur){const d=d3.line().curve(d3.curveCatmullRom.alpha(.5))(g.cur.map(q=>pr(q)));const m=document.createElementNS('http://www.w3.org/2000/svg','path');m.setAttribute('d',d);svg.appendChild(m);const L=m.getTotalLength();
+      ids.forEach((i,j)=>{const q=m.getPointAtLength(L*(j+1)/(ids.length+1));Pt[i]={x:q.x,y:q.y};});const mid=m.getPointAtLength(L/2);c.x=mid.x;c.y=mid.y;c.ax=c.x;c.ay=c.y;c.rad=0;CP[g.id]={d,L};m.remove();return;}
+    ids.forEach((i,j)=>{const rr=step*Math.sqrt(j+.5),a=j*2.39996;Pt[i]={x:c.x+rr*Math.cos(a),y:c.y+rr*Math.sin(a)};});
+    c.rad=step*Math.sqrt(ids.length+.5)+12;});
+  // cross-border entries: centre of the regions they connect through threads, then pushed apart into open space
+  const FL=G.filter(g=>g.float);
+  FL.forEach(g=>{const ids=D.map((e,i)=>inG(e,g)?i:-1).filter(i=>i>=0);
+    ids.forEach(i=>{const e=D[i];let sx=0,sy=0,n=0;threadsOf(e).forEach(t=>t.m.forEach(m=>{const o=D.find(x=>x.t===m);if(!o||o.r===e.r)return;const rg=regOf(o);sx+=C[rg.id].x;sy+=C[rg.id].y;n++;}));
+      Pt[i]=n?{x:sx/n,y:sy/n}:{x:W/2,y:H*.62};});
+    // open-ocean spots; each entry takes the free spot nearest its midpoint
+    const SL=[[-45,40],[-38,26],[-52,16],[-28,10],[-30,-8],[-18,-24],[-34,-34],[2,-34],[24,-40],[62,-12],[78,-22],[58,-32],[92,-34],[64,14],[92,-6],[170,8],[162,-22],[132,-40],[-118,12],[-112,-12],[-124,-30]].map(q=>pr(q));
+    const used=new Set();
+    ids.map(i=>[i,Pt[i]]).sort((u,v)=>u[1].x-v[1].x).forEach(([i,p])=>{let best=-1,bd=1e9;SL.forEach((q,k)=>{if(used.has(k))return;const d=Math.hypot(q[0]-p.x,q[1]-p.y);if(d<bd){bd=d;best=k;}});used.add(best);Pt[i]={x:Math.max(pad+10,Math.min(W-pad-10,SL[best][0])),y:Math.max(pad+14,Math.min(H-pad-24,SL[best][1]))};});
+    const xs=ids.map(i=>Pt[i]);C[g.id].x=xs.reduce((a,b)=>a+b.x,0)/(xs.length||1);C[g.id].y=xs.reduce((a,b)=>a+b.y,0)/(xs.length||1);C[g.id].ax=C[g.id].x;C[g.id].ay=C[g.id].y;});
+  // flows West -> Global South
+  G.filter(g=>g.flows).forEach(g=>g.flows.forEach(f=>{const a=C[f],b=C[g.id];const mx=(a.x+b.x)/2,my=Math.min(a.y,b.y)-Math.abs(a.x-b.x)*.15;s+='<path d="M'+a.x+','+a.y+' Q'+mx+','+my+' '+b.x+','+b.y+'" fill="none" stroke="#ff9a5c" stroke-width="1.2" stroke-dasharray="1 4" stroke-linecap="round" opacity=".8"/>';}));
+  // halos, leader lines to true location, region labels
+  G.filter(g=>g.cur).forEach(g=>{const cp=CP[g.id];s+='<path id="cp-'+g.id+'" class="cur" data-id="'+g.id+'" d="'+cp.d+'" stroke="'+g.col+'" marker-end="url(#ah-'+g.id+')"/><path class="cur2" d="'+cp.d+'" stroke="'+g.col+'"/>';});
+  G.forEach(g=>{if(g.cur||g.float)return;const c=C[g.id];if(Math.hypot(c.x-c.ax,c.y-c.ay)>c.rad)s+='<line class="lead" x1="'+c.ax+'" y1="'+c.ay+'" x2="'+c.x+'" y2="'+c.y+'"/><circle cx="'+c.ax+'" cy="'+c.ay+'" r="2.5" fill="var(--sky)"/>';
+    s+='<circle class="halo" data-id="'+g.id+'" cx="'+c.x+'" cy="'+c.y+'" r="'+c.rad+'"/>';});
+  // thread lines: chain members of each thread, west to east
+  T.forEach((t,ti)=>{const ids=t.m.map(x=>D.findIndex(e=>e.t===x)).filter(i=>i>=0).sort((a,b)=>Pt[a].x-Pt[b].x);
+    for(let j=1;j<ids.length;j++){const a=Pt[ids[j-1]],b=Pt[ids[j]];const dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1;const bend=Math.min(60,len*.22)*(ti%2?1:-1);const mx=(a.x+b.x)/2-dy/len*bend,my=(a.y+b.y)/2+dx/len*bend;
+      s+='<path class="thr" data-t="'+t.id+'" data-a="'+ids[j-1]+'" data-b="'+ids[j]+'" d="M'+a.x.toFixed(1)+','+a.y.toFixed(1)+' Q'+mx.toFixed(1)+','+my.toFixed(1)+' '+b.x.toFixed(1)+','+b.y.toFixed(1)+'" stroke="'+t.c+'"/>';}});
+  // map notes
+  // entry dots
+  D.forEach((e,i)=>{const p=Pt[i];const r=small?4.2:5.6;
+    const shape=e.k===E?'<rect class="e" x="'+(p.x-r)+'" y="'+(p.y-r)+'" width="'+2*r+'" height="'+2*r+'" transform="rotate(45 '+p.x+' '+p.y+')" fill="var(--bg)" stroke="#8fd3ff" style="stroke:#8fd3ff;stroke-width:2"/>':'<circle class="e" cx="'+p.x+'" cy="'+p.y+'" r="'+(r+.6)+'" fill="var(--pink)"/>';
+    s+='<g class="ent" data-i="'+i+'" tabindex="0" role="button" aria-label="'+esc(e.k+': '+dT(e)+', '+e.by)+'"><title>'+esc(dT(e)+' — '+e.by)+'</title><circle class="sel" cx="'+p.x+'" cy="'+p.y+'" r="'+(r+5)+'"/>'+(regOf(e).float?'<circle cx="'+p.x+'" cy="'+p.y+'" r="'+(r+4)+'" fill="none" stroke="rgba(143,211,255,.55)" stroke-dasharray="2 2"/>':'')+shape+'</g>';});
+  // region labels on top
+  G.filter(g=>g.cur).forEach(g=>{s+='<g class="reg" data-id="'+g.id+'" tabindex="0" role="button" aria-label="Show '+esc(gN(g))+'"><text class="sl" dy="-12" style="fill:'+g.col+(small?';font-size:14px':'')+'"><textPath href="#cp-'+g.id+'" startOffset="50%" text-anchor="middle">'+esc(small?gN(g).replace(/ Current$/,''):gN(g))+' <tspan class="n">'+cnt(g)+'</tspan></textPath></text></g>';});
+  G.forEach(g=>{if(g.cur||g.float)return;const c=C[g.id];const nm=gN(g);const lab=small?nm.replace('United States','US').replace('West / Global South','Global South'):nm;const below=(small&&g.id==='japan')||g.id==='china'||g.id==='global-south'||g.id==='sea-history'||g.id==='sea-meaning';const y=below?c.y+c.rad+16:c.y-c.rad-7;
+    const lx=Math.max(lab.length*4+14,Math.min(W-lab.length*4-14,c.x));s+='<g class="reg" data-id="'+g.id+'" tabindex="0" role="button" aria-label="Show '+esc(gN(g))+'"><text'+(g.sea?' class="sl"':'')+' x="'+lx+'" y="'+y+'" text-anchor="middle">'+esc(lab)+' <tspan class="n">'+cnt(g)+'</tspan></text></g>';});
+  // design question captions, shown for the selected or hovered region
+  G.forEach(g=>{const c=C[g.id];const words=gQ(g).split(' ');const lines=[];let ln='';const max=small?22:28;words.forEach(w=>{if((ln+' '+w).trim().length>max){lines.push(ln.trim());ln=w;}else ln+=' '+w;});if(ln.trim())lines.push(ln.trim());
+    const lh=small?17:20,cw=Math.max(...lines.map(l=>l.length))*(small?7.4:8.6)+24,ch=lines.length*lh+16;
+    let cx=g.float?W/2:c.x,cy;const below=g.id==='japan'||g.id==='china'||g.id==='global-south';
+    if(g.float)cy=H-ch-34;else if(below)cy=c.y+c.rad+28;else cy=c.y-c.rad-26-ch;
+    if(cy<6)cy=c.y+c.rad+28;if(cy+ch>H-30)cy=H-30-ch;
+    const x0=Math.max(8,Math.min(W-cw-26,cx-cw/2));
+    s+='<g class="cap" data-id="'+g.id+'" role="button" aria-label="Close '+esc(gN(g))+'"><title>Click to close</title><rect x="'+x0+'" y="'+cy+'" width="'+(cw+18)+'" height="'+ch+'" rx="8"/>'+(g.float?'':'<text class="x" x="'+(x0+cw+4)+'" y="'+(cy+20)+'">\u00d7</text>')+lines.map((l,k)=>'<text x="'+(x0+12)+'" y="'+(cy+8+lh*(k+.78))+'"'+(small?' style="font-size:15px"':'')+'>'+esc(l)+'</text>').join('')+'</g>';});
+  svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.innerHTML=s;
+  paint();
+}
+svg.addEventListener('mouseover',ev=>{if(ev.target.closest('.cap'))return;const r=ev.target.closest('.reg,.halo');const e=ev.target.closest('.ent');const id=r?r.dataset.id:e?regOf(D[+e.dataset.i]).id:null;if(id!==hov){hov=id;paint();}});
+svg.addEventListener('mouseleave',()=>{hov=null;paint();});
+svg.addEventListener('click',ev=>{const cp=ev.target.closest('.cap');if(cp){hov=null;cur=null;selI=null;render();return;}const n=ev.target.closest('.ent');if(n){pickEntry(+n.dataset.i);return;}const r=ev.target.closest('.reg,.halo');if(r)pick(r.dataset.id);});
+svg.addEventListener('keydown',ev=>{if(ev.key!=='Enter'&&ev.key!==' ')return;const n=ev.target.closest('.ent'),r=ev.target.closest('.reg');if(n||r){ev.preventDefault();n?pickEntry(+n.dataset.i):pick(r.dataset.id);}});
+window.__worldReady=draw;
+render();
+const roMap=new ResizeObserver(draw);roMap.observe(fig);
+draw();
+}
+</script>
+</body>
+</html>
